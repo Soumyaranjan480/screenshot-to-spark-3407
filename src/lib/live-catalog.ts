@@ -50,7 +50,7 @@ export const liveCatalogQueryOptions = queryOptions({
         .from("designs")
         .select("id, code, name, category_slug, description, image_path, created_at")
         .order("created_at", { ascending: false }),
-      supabase.from("hidden_designs").select("code"),
+      supabase.rpc("get_hidden_design_codes"),
     ]);
     if (designs.error) throw designs.error;
     if (hidden.error) throw hidden.error;
@@ -66,7 +66,7 @@ export const liveCatalogQueryOptions = queryOptions({
     }
 
     return {
-      hidden: hidden.data.map((h) => h.code),
+      hidden: (hidden.data ?? []) as string[],
       uploaded: designs.data.map((d) => ({
         id: d.id,
         code: d.code,
