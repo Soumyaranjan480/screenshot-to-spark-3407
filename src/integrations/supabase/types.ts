@@ -24,6 +24,7 @@ export type Database = {
           image_path: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           category_slug: string
           code: string
@@ -49,6 +50,7 @@ export type Database = {
           code: string
           hidden_at: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           hidden_at?: string
@@ -68,6 +70,7 @@ export type Database = {
           unit: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id: string
           label: string
@@ -92,6 +95,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
