@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { MapPin, Phone, User } from "lucide-react";
 import { CATEGORIES } from "@/lib/catalog";
-import { BUSINESS, defaultEnquiry, mapsHref, telHref, whatsappHref } from "@/lib/business";
+import { BUSINESS, DEVELOPER, defaultEnquiry, mapsHref, telHref, whatsappHref } from "@/lib/business";
 import { NAV_LINKS } from "./nav";
 import { Ornament, WhatsAppIcon } from "./icons";
 
@@ -103,6 +103,11 @@ export function SiteFooter() {
           <p>© {year} PATRA JEWELLERS. All rights reserved.</p>
           <p>Mangalpur, Jajpur, Odisha – 755011</p>
         </div>
+        <p className="mt-4 text-center text-xs opacity-80">
+          <a href={`tel:${DEVELOPER.phoneE164}`} className="underline underline-offset-2 hover:opacity-100">
+            Want a website like this? Call {DEVELOPER.phoneDisplay}
+          </a>
+        </p>
       </div>
     </footer>
   );

@@ -10,6 +10,8 @@ export const BUSINESS = {
   whatsappNumber: "919938288284",
 } as const;
 
+export const DEVELOPER = { phoneDisplay: "+91 72050 93252", phoneE164: "+917205093252" } as const;
+
 export const telHref = `tel:${BUSINESS.phoneE164}`;
 
 export const mapsHref = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
