@@ -29,6 +29,13 @@
       "when": 1796447496105,
       "tag": "0003_restrict_hidden_designs_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797053963187,
+      "tag": "0004_restrict_public_photo_reads",
+      "breakpoints": true
     }
   ]
 }

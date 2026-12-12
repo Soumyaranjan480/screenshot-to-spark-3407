@@ -1,12 +1,11 @@
 import { useMemo } from "react";
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { getPublishedDesignPhotoLinks } from "./catalog-images.functions";
 import { PRODUCTS, type Product } from "./catalog";
 
 /** Private storage bucket holding the owner's jewellery photos. */
 export const DESIGN_BUCKET = "jewellery-photos";
-/** Signed photo links stay valid for a week; they are refreshed on every visit. */
-const PHOTO_LINK_SECONDS = 60 * 60 * 24 * 7;
 
 export type UploadedDesign = Product & {
   id: string;
@@ -56,14 +55,7 @@ export const liveCatalogQueryOptions = queryOptions({
     if (hidden.error) throw hidden.error;
 
     const paths = designs.data.map((d) => d.image_path);
-    const urls = new Map<string, string>();
-    if (paths.length > 0) {
-      const { data, error } = await supabase.storage
-        .from(DESIGN_BUCKET)
-        .createSignedUrls(paths, PHOTO_LINK_SECONDS);
-      if (error) throw error;
-      for (const item of data) if (item.path && item.signedUrl) urls.set(item.path, item.signedUrl);
-    }
+    const urls = paths.length > 0 ? await getPublishedDesignPhotoLinks() : {};
 
     return {
       hidden: (hidden.data ?? []) as string[],
@@ -73,7 +65,7 @@ export const liveCatalogQueryOptions = queryOptions({
         name: d.name,
         categorySlug: d.category_slug,
         description: d.description || "A new design at our showroom. Ask us for details.",
-        image: urls.get(d.image_path) ?? "",
+        image: urls[d.image_path] ?? "",
         imagePath: d.image_path,
         createdAt: d.created_at,
         uploaded: true,

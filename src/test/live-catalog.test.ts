@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PRODUCTS } from "@/lib/catalog";
+import { mapPublishedPhotoLinks } from "@/lib/catalog-photo-links";
 import { mergeCatalog, nextDesignCode, type UploadedDesign } from "@/lib/live-catalog";
 
 const up: UploadedDesign = {
@@ -8,6 +9,20 @@ const up: UploadedDesign = {
 };
 
 describe("owner design manager", () => {
+  it("only returns signed links for publicly listed design photos", () => {
+    const links = mapPublishedPhotoLinks(
+      ["gold-rings/published.jpg"],
+      [
+        { path: "gold-rings/published.jpg", signedUrl: "https://photos.example/published" },
+        { path: "gold-rings/removed.jpg", signedUrl: "https://photos.example/removed" },
+      ],
+    );
+
+    expect(links).toEqual({
+      "gold-rings/published.jpg": "https://photos.example/published",
+    });
+  });
+
   it("hides deleted sample designs", () => {
     const merged = mergeCatalog(PRODUCTS, { uploaded: [], hidden: ["PJ-GN-101"] });
     expect(merged.some((p) => p.code === "PJ-GN-101")).toBe(false);

@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Visitors can view published jewellery photos" ON storage.objects;
