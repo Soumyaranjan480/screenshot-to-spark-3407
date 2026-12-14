@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { getPublishedDesignPhotoLinks } from "./catalog-images.functions";
+import { getPublishedDesignPhotoLinksFn } from "./catalog-images.functions";
+import { fetchPublishedPhotoLinks } from "./catalog-photo-links";
 import { PRODUCTS, type Product } from "./catalog";
 
 /** Private storage bucket holding the owner's jewellery photos. */
@@ -55,7 +56,17 @@ export const liveCatalogQueryOptions = queryOptions({
     if (hidden.error) throw hidden.error;
 
     const paths = designs.data.map((d) => d.image_path);
-    const urls = paths.length > 0 ? await getPublishedDesignPhotoLinks() : {};
+    let urls: Record<string, string> = {};
+    if (paths.length > 0) {
+      try {
+        urls =
+          typeof window === "undefined"
+            ? await getPublishedDesignPhotoLinksFn()
+            : await fetchPublishedPhotoLinks(window.location.hostname);
+      } catch {
+        // Keep catalogue entries visible if photo delivery is temporarily unavailable.
+      }
+    }
 
     return {
       hidden: (hidden.data ?? []) as string[],

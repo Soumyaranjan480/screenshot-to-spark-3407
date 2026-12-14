@@ -22,6 +22,7 @@ import { Route as AuthenticatedPatraOwnerRatesRouteImport } from './routes/_auth
 import { Route as CollectionsIndexRouteImport } from './routes/collections.index'
 import { Route as CollectionsCategoryRouteImport } from './routes/collections.$category'
 import { Route as ProductsCodeRouteImport } from './routes/products.$code'
+import { Route as ApiPublicCatalogPhotoLinksRouteImport } from './routes/api/public/catalog-photo-links'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -89,6 +90,12 @@ const ProductsCodeRoute = ProductsCodeRouteImport.update({
   path: '/products/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCatalogPhotoLinksRoute =
+  ApiPublicCatalogPhotoLinksRouteImport.update({
+    id: '/api/public/catalog-photo-links',
+    path: '/api/public/catalog-photo-links',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -103,6 +110,7 @@ export interface FileRoutesByFullPath {
   '/collections/$category': typeof CollectionsCategoryRoute
   '/products/$code': typeof ProductsCodeRoute
   '/collections/': typeof CollectionsIndexRoute
+  '/api/public/catalog-photo-links': typeof ApiPublicCatalogPhotoLinksRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -117,6 +125,7 @@ export interface FileRoutesByTo {
   '/collections/$category': typeof CollectionsCategoryRoute
   '/products/$code': typeof ProductsCodeRoute
   '/collections': typeof CollectionsIndexRoute
+  '/api/public/catalog-photo-links': typeof ApiPublicCatalogPhotoLinksRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -133,6 +142,7 @@ export interface FileRoutesById {
   '/collections/$category': typeof CollectionsCategoryRoute
   '/products/$code': typeof ProductsCodeRoute
   '/collections/': typeof CollectionsIndexRoute
+  '/api/public/catalog-photo-links': typeof ApiPublicCatalogPhotoLinksRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -149,6 +159,7 @@ export interface FileRouteTypes {
     | '/collections/$category'
     | '/products/$code'
     | '/collections/'
+    | '/api/public/catalog-photo-links'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -163,6 +174,7 @@ export interface FileRouteTypes {
     | '/collections/$category'
     | '/products/$code'
     | '/collections'
+    | '/api/public/catalog-photo-links'
   id:
     | '__root__'
     | '/'
@@ -178,6 +190,7 @@ export interface FileRouteTypes {
     | '/collections/$category'
     | '/products/$code'
     | '/collections/'
+    | '/api/public/catalog-photo-links'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -192,6 +205,7 @@ export interface RootRouteChildren {
   CollectionsCategoryRoute: typeof CollectionsCategoryRoute
   ProductsCodeRoute: typeof ProductsCodeRoute
   CollectionsIndexRoute: typeof CollectionsIndexRoute
+  ApiPublicCatalogPhotoLinksRoute: typeof ApiPublicCatalogPhotoLinksRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -287,6 +301,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/catalog-photo-links': {
+      id: '/api/public/catalog-photo-links'
+      path: '/api/public/catalog-photo-links'
+      fullPath: '/api/public/catalog-photo-links'
+      preLoaderRoute: typeof ApiPublicCatalogPhotoLinksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -315,6 +336,7 @@ const rootRouteChildren: RootRouteChildren = {
   CollectionsCategoryRoute: CollectionsCategoryRoute,
   ProductsCodeRoute: ProductsCodeRoute,
   CollectionsIndexRoute: CollectionsIndexRoute,
+  ApiPublicCatalogPhotoLinksRoute: ApiPublicCatalogPhotoLinksRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

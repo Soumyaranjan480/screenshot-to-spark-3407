@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PRODUCTS } from "@/lib/catalog";
-import { mapPublishedPhotoLinks } from "@/lib/catalog-photo-links";
+import { getCatalogPhotoLinksEndpoint, mapPublishedPhotoLinks } from "@/lib/catalog-photo-links";
 import { mergeCatalog, nextDesignCode, type UploadedDesign } from "@/lib/live-catalog";
 
 const up: UploadedDesign = {
@@ -21,6 +21,19 @@ describe("owner design manager", () => {
     expect(links).toEqual({
       "gold-rings/published.jpg": "https://photos.example/published",
     });
+  });
+
+  it("uses the Lovable photo endpoint for static Netlify deployments", () => {
+    expect(getCatalogPhotoLinksEndpoint("patra-jewellers.netlify.app")).toBe(
+      "https://screenshot-to-spark-3407.lovable.app/api/public/catalog-photo-links",
+    );
+  });
+
+  it("keeps local and Lovable preview requests on the current host", () => {
+    expect(getCatalogPhotoLinksEndpoint("localhost")).toBe("/api/public/catalog-photo-links");
+    expect(getCatalogPhotoLinksEndpoint("id-preview--abc.lovable.app")).toBe(
+      "/api/public/catalog-photo-links",
+    );
   });
 
   it("hides deleted sample designs", () => {
